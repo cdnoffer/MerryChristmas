@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merry Christmas — A Little Wish Under the Tree</title>
+  <meta name="description" content="A cosy little Christmas scene. Watch the tree lights dance, click a present to unwrap a wish, and let an original piano carol play.">
+  <meta name="theme-color" content="#071321">
+  <meta property="og:title" content="Merry Christmas — A Little Wish Under the Tree">
+  <meta property="og:description" content="The tree is aglow, the snow is falling. Pick a present and unwrap a Christmas wish.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="page" id="top">
+
+    <!-- soft night clouds -->
+    <div class="cloud cloud--one" aria-hidden="true"></div>
+    <div class="cloud cloud--two" aria-hidden="true"></div>
+    <div class="cloud cloud--three" aria-hidden="true"></div>
+
+    <!-- snowy hills + distant village -->
+    <div class="landscape" aria-hidden="true">
+      <svg viewBox="0 0 1440 430" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <defs>
+          <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#173a50"/>
+            <stop offset="1" stop-color="#0a2235"/>
+          </linearGradient>
+          <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4f788c"/>
+            <stop offset=".28" stop-color="#2b5368"/>
+            <stop offset="1" stop-color="#102b3e"/>
+          </linearGradient>
+          <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8db0c0"/>
+            <stop offset=".22" stop-color="#4a7388"/>
+            <stop offset=".62" stop-color="#1f4359"/>
+            <stop offset="1" stop-color="#0e2638"/>
+          </linearGradient>
+          <radialGradient id="windowGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffd38a" stop-opacity=".8"/>
+            <stop offset="1" stop-color="#ffd38a" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <path fill="url(#hillFar)" opacity=".72" d="M0 282 C120 256 214 232 330 246 C452 261 524 212 652 196 C782 180 872 240 982 257 C1108 277 1192 232 1312 220 C1372 214 1412 230 1440 243 L1440 430 L0 430 Z"/>
+
+        <path fill="url(#hillMid)" d="M0 346 C150 314 260 294 420 308 C600 324 710 278 880 290 C1050 302 1170 336 1300 320 C1360 312 1400 318 1440 328 L1440 430 L0 430 Z"/>
+        <path fill="none" stroke="#c7dde4" stroke-opacity=".22" stroke-width="2" d="M0 347 C150 315 260 295 420 309 C600 325 710 279 880 291 C1050 303 1170 337 1300 321 C1360 313 1400 319 1440 329"/>
+
+        <!-- little houses and pines are generated in app.js -->
+        <g id="villageLayer"></g>
+
+        <path fill="url(#hillFront)" d="M0 392 C170 364 330 368 510 384 C700 400 860 360 1060 370 C1240 380 1350 402 1440 392 L1440 430 L0 430 Z"/>
+        <path fill="none" stroke="#e0f0f3" stroke-opacity=".28" stroke-width="2.5" stroke-linecap="round" d="M0 393 C170 365 330 369 510 385 C700 401 860 361 1060 371 C1240 381 1350 403 1440 393"/>
+        <g id="pineLayer"></g>
+      </svg>
+    </div>
+
+    <!-- drifting snow + twinkling stars -->
+    <canvas id="sky" class="sky-canvas" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Merry and Bright, back to top">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M16 1.8 C16.9 9.8 22.2 15.1 30.2 16 C22.2 16.9 16.9 22.2 16 30.2 C15.1 22.2 9.8 16.9 1.8 16 C9.8 15.1 15.1 9.8 16 1.8 Z" fill="currentColor"/>
+          <circle cx="16" cy="16" r="2.7" fill="#0a1a2b"/>
+        </svg>
+        <span class="brand__text">Merry <em>&amp;</em> Bright</span>
+      </a>
+
+      <div class="player" id="player" role="group" aria-label="Christmas carol player">
+        <button class="sound" id="soundToggle" type="button" aria-pressed="false" aria-label="Play music">
+          <span class="sound__bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span class="sound__copy">
+            <span class="sound__title" id="soundTitle">Play the music</span>
+            <span class="sound__sub" id="soundSub">A little Christmas instrumental</span>
+          </span>
+        </button>
+        <button class="player__next" id="nextTrack" type="button" aria-label="Play another carol" title="Another carol">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4.8 6.3 11.7 12 4.8 17.7 Z" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+            <path d="M12.4 6.3 19.3 12 12.4 17.7 Z" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="hero">
+      <section class="hero-copy" aria-labelledby="hero-title">
+        <p class="eyebrow reveal" style="--delay: 80ms">
+          <span class="eyebrow__spark" aria-hidden="true">✦</span>
+          <span>A season of wonder</span>
+          <span class="eyebrow__line" aria-hidden="true"></span>
+        </p>
+
+        <h1 class="hero-title reveal" id="hero-title" style="--delay: 160ms">
+          <span class="hero-title__line">Warmest wishes</span>
+          <span class="hero-title__line">for a bright</span>
+          <span class="hero-title__line hero-title__line--last"><em>&amp; merry</em> Christmas.</span>
+        </h1>
+
+        <p class="hero-lede reveal" style="--delay: 280ms">
+          The tree is aglow, the snow is falling, and a little magic is tucked beneath the branches. <strong>Pick a present</strong> and let it unwrap a wish just for you.
+        </p>
+
+        <div class="hero-foot reveal" style="--delay: 380ms">
+          <div class="hero-foot__item">
+            <span class="hero-foot__num">05</span>
+            <span class="hero-foot__label">little gifts<br>to unwrap</span>
+          </div>
+          <span class="hero-foot__rule" aria-hidden="true"></span>
+          <div class="hero-foot__item">
+            <span class="hero-foot__num">01</span>
+            <span class="hero-foot__label">wish wrapped<br>just for you</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene reveal" id="scene" style="--delay: 220ms" aria-label="A glowing Christmas tree with five presents waiting underneath">
+        <div class="scene__glow" aria-hidden="true"></div>
+        <div class="scene__moon" aria-hidden="true"></div>
+        <div class="scene__shooting-spark" aria-hidden="true"></div>
+
+        <div class="tree-wrap" aria-hidden="true">
+          <svg class="tree" id="treeSvg" viewBox="0 0 600 720" role="presentation" focusable="false"></svg>
+        </div>
+
+        <div class="scene__snow" aria-hidden="true"></div>
+        <div class="gifts" id="gifts" role="group" aria-label="Presents under the tree"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="site-footer__side site-footer__side--left">Wrapped with love · December 25</p>
+      <p class="site-footer__hint">
+        <span aria-hidden="true">✦</span>
+        Tap a gift to unwrap a wish
+        <span aria-hidden="true">✦</span>
+      </p>
+      <p class="site-footer__side site-footer__side--right">Merry Christmas &amp; a happy new year</p>
+    </footer>
+
+    <!-- dims the scene gently while a wish is bursting -->
+    <div class="wish-scrim" id="wishScrim" aria-hidden="true"></div>
+
+    <!-- the wish that bursts out of a present -->
+    <div class="wish-burst" id="wishBurst" aria-hidden="true">
+      <span class="wish-burst__star wish-burst__star--one">✦</span>
+      <span class="wish-burst__star wish-burst__star--two">✦</span>
+      <span class="wish-burst__star wish-burst__star--three">✧</span>
+      <p class="wish-burst__merry">Merry</p>
+      <p class="wish-burst__title" id="burstTitle"></p>
+      <svg class="wish-burst__flourish" viewBox="0 0 260 22" aria-hidden="true" focusable="false">
+        <path d="M4 11 H101 M159 11 H256" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M130 2.5 L138.5 11 L130 19.5 L121.5 11 Z" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="130" cy="11" r="2.2" fill="currentColor"/>
+      </svg>
+      <p class="wish-burst__wish" id="burstWish"></p>
+    </div>
+
+    <!-- confetti, sparkles and floating golden dust -->
+    <canvas id="fx" class="fx-canvas" aria-hidden="true"></canvas>
+
+    <div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <noscript>
+    <p class="noscript-note">This little Christmas scene loves JavaScript. Please enable it to light the tree and unwrap the presents. Merry Christmas!</p>
+  </noscript>
+
+  <script src="assets/js/audio.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
